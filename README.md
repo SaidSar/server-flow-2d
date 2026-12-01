@@ -79,6 +79,9 @@ godot --headless --path . -s res://tests/test_decor.gd -- --save-path=user://tes
 # Pruebas del DDoS y del Firewall de la etapa 3 (semilla fija)
 godot --headless --path . -s res://tests/test_ddos.gd -- --save-path=user://test_ddos.cfg
 
+# Pruebas del audio (catálogo, archivos faltantes, cambio de música, DDoS, mascotas, volúmenes)
+godot --headless --path . -s res://tests/test_audio.gd -- --save-path=user://test_audio.cfg
+
 # Regenera resources/customization/customization_catalog.tres después de editar paleta.json
 godot --headless --path . -s res://scripts/tools/build_customization_catalog.gd
 ```
@@ -90,6 +93,8 @@ adb shell "echo user://medicion.cfg | run-as com.nexuscode.serverflow2d sh -c 'c
 ```
 
 Al terminar la medición, bórralo: `adb shell run-as com.nexuscode.serverflow2d rm files/save_path_override.txt`. En builds release ese archivo se ignora.
+
+**Audio:** música, ambientes y efectos CC0; fuentes, autores y licencias en [`CREDITOS_AUDIO.md`](CREDITOS_AUDIO.md). Catálogo en `data/audio/sonidos.json`.
 
 > **Al exportar:** `customization.gd` lee `data/customization/paleta.json` y `layer_offsets.json` en tiempo de ejecución. Los presets de `export_presets.cfg` ya incluyen `data/*.json`; si creas uno nuevo, agrégalo en *Recursos → Filtros para exportar archivos que no son recursos*.
 

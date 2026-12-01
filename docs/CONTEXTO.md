@@ -64,6 +64,16 @@ Menú de título (Nueva partida, Continuar, Partidas, Opciones y Salir; Continua
 ## 5. Dashboard
 HUD (empresa · etapa; bloque de **progreso de la oleada**: oleada, monedas, usuarios/meta; bloque de **salud del sistema**: SLA; velocidad y "← Cuarto") · monitor de tráfico (Clientes → [Firewall] → [Load Balancer] → Servidores → BD, paquetes verde/amarillo/rojo/morado) · consola de mejoras (botón del cuello de botella resaltado; pulsación larga o "i" abre la ficha con el concepto que enseña). Tráfico mostrado ×100 (`display_scale`). Simulación con paso fijo de 0.1 s y semilla configurable; modelo descrito en `scripts/autoload/simulation.gd` y `docs/balance.md`.
 
+### 5.1 Audio (v0.13.0)
+- **Autoload `AudioManager`** (`scripts/autoload/audio_manager.gd`) con el catálogo `data/audio/sonidos.json` (`Paths.AUDIO_CATALOG_JSON`): 23 ids con archivo (relativo a `assets/audio/`), bus (`Music` o `SFX`), `volumen_db`, `loop` y `variar_tono`; además el mapa mascota → sonido, cuarto → ambiente, papel de la música (menú, cuarto, ddos, victoria), `fundido_s`, `trafico_cada_s`, `alarma_espera_s` y `efectos_simultaneos`. **Los números van en el JSON**, no en el código.
+- **Música** con fundido cruzado: menú (título, registro y carga), cuarto (cuartos y dashboard), **DDoS** (cuando el cuello de botella es `ddos`, más la alarma con espera mínima entre repeticiones) y **victoria** al completar una etapa (suena una vez y vuelve la del cuarto). **Ambiente** en loop por cuarto (`RoomBase` llama a `play_ambient(room_id)`); el dashboard conserva el del cuarto. **Tráfico**: un blip espaciado solo con el dashboard abierto y la oleada corriendo.
+- **Efectos:** todos los botones suenan solos (el manager se conecta a cada `BaseButton` que entra al árbol; un botón con el metadato `sin_sonido` no suena). Un efecto específico en el mismo frame (comprar, confirmar…) **sustituye** al clic genérico. Ventanas (`ui_window`: tienda, personalizar, ajustes, partidas, diálogos y `ConfirmDialog`), confirmar (`ConfirmDialog`), BYTE al hablar, comprar decoración o mascota (`buy`), desbloquear opciones de pago (`unlock`), colocar objeto (`place`), instalar mejora (`upgrade`) y caricia (`PetKeeper.pet_petted` → `play_pet`; conejo y tortuga sin sonido a propósito).
+- **La simulación no conoce el audio:** el manager escucha `SceneRouter.scene_changed` y las señales de `Simulation` (`bottleneck_changed`, `phase_changed`, `stage_completed`).
+- **Archivos faltantes tolerados:** un id sin archivo no suena y se anota una vez en el log de depuración. En modo headless (pruebas) solo se lleva el estado lógico, sin reproducir: el driver Dummy no libera las reproducciones al salir.
+- **Volúmenes:** los del engranaje (música y sonido, con silencio) los guarda `Settings` en `settings.cfg` y los aplica a los buses; el guardado de la partida no cambia (`SAVE_VERSION` 8).
+- **Archivos:** `.ogg` en `assets/audio/sfx/` y `assets/audio/music/` (6.3 MB). Todo es **CC0**; autor, enlace y archivo original de cada uno en `CREDITOS_AUDIO.md` (raíz). Los loops tienen `loop=true` en su `.import` y el manager también lo aplica según el catálogo.
+- Pruebas: `tests/test_audio.gd`.
+
 ## 6. Sistema de arte (importante)
 - Todo el arte de cuartos, objetos y personajes es **3D low-poly hecho en Blender por script y renderizado a 2D** con cámara ortográfica isométrica 2:1 (elevación 30°, giro 45°). Fuente en `source_art/blender/` (los `.blend` van por Git LFS).
 - **Tile de 1 m = 128×64 px a 1x.** Todo se renderiza a **2x** y el nodo raíz de cada cuarto va a escala 0.5.
@@ -126,8 +136,9 @@ HUD (empresa · etapa; bloque de **progreso de la oleada**: oleada, monedas, usu
 - **v0.11.0 (en `main`, tag `v0.11.0`; PR #55):** anexo de mascotas (#55): pollito, cerdito, pato y pingüino; máximo de 8 mascotas; emociones (contenta/triste/"z") y caricia al tocarlas (no en modo decoración); ver 7.1. Los sonidos de las 4 nuevas y de la caricia se sumaron al plan de audio.
 - **v0.12.0 (PR #59):** partidas múltiples (hasta 5; Partidas, Continuar a la última, borrar con confirmación, nombre único de empresa); ver 7.1/Guardado.
 - **Build de Windows (PR de build, saldrá con la próxima versión):** el preset "Windows Desktop" exporta con `application/modify_resources=true`, así el `.exe` muestra producto Server Flow 2D, empresa NEXUS CODE, la versión de `export_presets.cfg`, copyright NEXUS CODE · UAdeO, la descripción "Juego educativo de gestión de servidores" y el icono del juego (`icon.svg`) en vez de los de Godot.
-- **En revisión:** PR de build del `.exe` de Windows (arriba).
-- **Pendiente:** catálogo de referencias personales del equipo (en espera de que cada integrante mande las suyas); balance fino de la etapa 2; audio (los buses Music/SFX ya existen; plan en el PDF de audio del equipo), la expresión contenta de BYTE todavía no se usa.
+- **v0.13.0 (en revisión, PR de audio):** música, ambientes y efectos CC0 con `AudioManager` (ver 5.1); incluye el build de Windows de arriba.
+- **En revisión:** PR de audio (v0.13.0).
+- **Pendiente:** catálogo de referencias personales del equipo (en espera de que cada integrante mande las suyas); balance fino de la etapa 2; la expresión contenta de BYTE todavía no se usa.
 
 ## 9. Cómo trabajar
 1. `git checkout develop && git pull` → crea `feature/<tu-tarea>`.
