@@ -1,0 +1,51 @@
+{
+ "nota": "Catálogo de audio (AudioManager). archivo: relativo a res://assets/audio/. bus: SFX o Music. volumen_db: volumen base (los archivos vienen normalizados). loop: se repite. variar_tono: +- en pitch_scale para que no suene igual cada vez. Si falta un archivo el juego sigue sin ese sonido. Fuentes y licencias en CREDITOS_AUDIO.md.",
+ "sonidos": {
+  "ui_click":       {"archivo": "sfx/ui_click.ogg",       "bus": "SFX",   "volumen_db": -12.0, "loop": false, "variar_tono": 0.04},
+  "ui_window":      {"archivo": "sfx/ui_window.ogg",      "bus": "SFX",   "volumen_db": -12.0, "loop": false, "variar_tono": 0.03},
+  "ui_confirm":     {"archivo": "sfx/ui_confirm.ogg",     "bus": "SFX",   "volumen_db": -10.0, "loop": false, "variar_tono": 0.0},
+  "byte_talk":      {"archivo": "sfx/byte_talk.ogg",      "bus": "SFX",   "volumen_db": -14.0, "loop": false, "variar_tono": 0.08},
+  "buy":            {"archivo": "sfx/buy.ogg",            "bus": "SFX",   "volumen_db": -9.0,  "loop": false, "variar_tono": 0.05},
+  "unlock":         {"archivo": "sfx/unlock.ogg",         "bus": "SFX",   "volumen_db": -8.0,  "loop": false, "variar_tono": 0.0},
+  "amb_garage":     {"archivo": "sfx/amb_garage.ogg",     "bus": "SFX",   "volumen_db": -8.0,  "loop": true,  "variar_tono": 0.0},
+  "amb_oficina":    {"archivo": "sfx/amb_oficina.ogg",    "bus": "SFX",   "volumen_db": -8.0,  "loop": true,  "variar_tono": 0.0},
+  "amb_datacenter": {"archivo": "sfx/amb_datacenter.ogg", "bus": "SFX",   "volumen_db": -8.0,  "loop": true,  "variar_tono": 0.0},
+  "traffic":        {"archivo": "sfx/traffic.ogg",        "bus": "SFX",   "volumen_db": -22.0, "loop": false, "variar_tono": 0.15},
+  "place":          {"archivo": "sfx/place.ogg",          "bus": "SFX",   "volumen_db": -9.0,  "loop": false, "variar_tono": 0.05},
+  "upgrade":        {"archivo": "sfx/upgrade.ogg",        "bus": "SFX",   "volumen_db": -10.0, "loop": false, "variar_tono": 0.0},
+  "alarm_ddos":     {"archivo": "sfx/alarm_ddos.ogg",     "bus": "SFX",   "volumen_db": -9.0,  "loop": false, "variar_tono": 0.0},
+  "pet_cat":        {"archivo": "sfx/pet_cat.ogg",        "bus": "SFX",   "volumen_db": -10.0, "loop": false, "variar_tono": 0.08},
+  "pet_dog":        {"archivo": "sfx/pet_dog.ogg",        "bus": "SFX",   "volumen_db": -11.0, "loop": false, "variar_tono": 0.08},
+  "pet_chick":      {"archivo": "sfx/pet_chick.ogg",      "bus": "SFX",   "volumen_db": -11.0, "loop": false, "variar_tono": 0.08},
+  "pet_pig":        {"archivo": "sfx/pet_pig.ogg",        "bus": "SFX",   "volumen_db": -11.0, "loop": false, "variar_tono": 0.08},
+  "pet_duck":       {"archivo": "sfx/pet_duck.ogg",       "bus": "SFX",   "volumen_db": -12.0, "loop": false, "variar_tono": 0.08},
+  "pet_penguin":    {"archivo": "sfx/pet_penguin.ogg",    "bus": "SFX",   "volumen_db": -10.0, "loop": false, "variar_tono": 0.08},
+  "music_menu":     {"archivo": "music/menu.ogg",         "bus": "Music", "volumen_db": -6.0,  "loop": true,  "variar_tono": 0.0},
+  "music_room":     {"archivo": "music/room.ogg",         "bus": "Music", "volumen_db": -9.0,  "loop": true,  "variar_tono": 0.0},
+  "music_ddos":     {"archivo": "music/ddos.ogg",         "bus": "Music", "volumen_db": -8.0,  "loop": true,  "variar_tono": 0.0},
+  "music_victory":  {"archivo": "music/victory.ogg",      "bus": "Music", "volumen_db": -4.0,  "loop": false, "variar_tono": 0.0}
+ },
+ "mascotas": {
+  "gato": "pet_cat",
+  "perro": "pet_dog",
+  "pollito": "pet_chick",
+  "cerdito": "pet_pig",
+  "pato": "pet_duck",
+  "pinguino": "pet_penguin"
+ },
+ "ambiente_por_cuarto": {
+  "garage": "amb_garage",
+  "oficina": "amb_oficina",
+  "data_center": "amb_datacenter"
+ },
+ "musica": {
+  "menu": "music_menu",
+  "cuarto": "music_room",
+  "ddos": "music_ddos",
+  "victoria": "music_victory"
+ },
+ "fundido_s": 0.8,
+ "trafico_cada_s": 2.5,
+ "alarma_espera_s": 6.0,
+ "efectos_simultaneos": 8
+}

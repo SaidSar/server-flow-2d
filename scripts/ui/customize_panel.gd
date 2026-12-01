@@ -61,6 +61,7 @@ func open(room_id: StringName) -> void:
 		_show_selection(layer_id, GameState.get_color(layer_id))
 	_refresh_cart()
 	show()
+	AudioManager.play_sfx(&"ui_window")
 	opened.emit()
 
 
@@ -217,6 +218,8 @@ func _on_save_pressed() -> void:
 	if not cart.is_empty() and not GameState.purchase_options(cart):
 		_refresh_cart()
 		return
+	# Comprar opciones de pago (pastel, texturas) las desbloquea para siempre.
+	AudioManager.play_sfx(&"unlock" if not cart.is_empty() else &"ui_confirm")
 	SaveSystem.save_game()
 	_close(true)
 

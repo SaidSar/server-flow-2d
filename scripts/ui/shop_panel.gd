@@ -80,6 +80,7 @@ func get_panel_width() -> float:
 func open(tab: Tab = Tab.SHOP) -> void:
 	var was_visible := visible
 	show()
+	AudioManager.play_sfx(&"ui_window")
 	show_tab(tab)
 	if not was_visible:
 		opened.emit()

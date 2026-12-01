@@ -222,6 +222,7 @@ func confirm_placement() -> bool:
 		GameState.take_from_inventory(StringName(entry["id"]))
 		GameState.place_decor(room_id, entry)
 	SaveSystem.save_game()
+	AudioManager.play_sfx(&"place")
 	return true
 
 
@@ -408,6 +409,7 @@ func _on_sell_pressed() -> void:
 func _on_buy_requested(decor_id: StringName) -> void:
 	var decor := DecorData.find(decor_id)
 	if decor != null and DecorShop.buy(decor):
+		AudioManager.play_sfx(&"buy")
 		SaveSystem.save_game()
 		_shop_panel.close()
 		start_placement(decor, Source.SHOP)
