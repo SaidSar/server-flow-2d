@@ -30,6 +30,7 @@ func _ready() -> void:
 func open() -> void:
 	_refresh()
 	show()
+	AudioManager.play_sfx(&"ui_window")
 	_close_button.grab_focus()
 
 

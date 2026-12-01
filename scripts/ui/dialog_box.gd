@@ -46,6 +46,7 @@ func show_dialog(speaker: String, role: String, text: String, button_text: Strin
 	_portrait_texture.visible = portrait != null
 	_initials_label.visible = portrait == null
 	show()
+	AudioManager.play_sfx(&"ui_window")
 	_continue_button.grab_focus()
 
 

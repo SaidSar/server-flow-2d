@@ -77,7 +77,12 @@ func _label(text: String, size: int, color: Color) -> Label:
 	return label
 
 
+func _ready() -> void:
+	AudioManager.play_sfx(&"ui_window")
+
+
 func _choose(id: StringName) -> void:
+	AudioManager.play_sfx(&"ui_confirm")
 	chosen.emit(id)
 
 

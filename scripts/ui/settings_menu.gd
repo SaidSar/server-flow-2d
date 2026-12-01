@@ -73,6 +73,7 @@ func open(show_theme: bool = false, in_game: bool = true) -> void:
 	_sync_from_settings()
 	_show_confirm(false)
 	show()
+	AudioManager.play_sfx(&"ui_window")
 	_return_button.grab_focus()
 
 

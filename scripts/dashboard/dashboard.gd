@@ -347,6 +347,7 @@ func _highlight_fixes(resource: StringName) -> void:
 
 func _on_purchase_requested(upgrade_id: StringName) -> void:
 	if Simulation.purchase(upgrade_id):
+		AudioManager.play_sfx(&"upgrade")
 		Tutorial.notify_action(&"buy_upgrade")
 
 

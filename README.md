@@ -1,6 +1,6 @@
 # Server Flow 2D
 
-> Título de trabajo. Videojuego educativo de infraestructura web — **NEXUS CODE**, UAdeO.
+> **Versión 1.0.0.** Videojuego educativo de infraestructura web — **NEXUS CODE**, UAdeO.
 
 Contexto y decisiones del proyecto: [docs/CONTEXTO.md](docs/CONTEXTO.md) · Reglas para Claude Code: [CLAUDE.md](CLAUDE.md)
 
@@ -79,6 +79,9 @@ godot --headless --path . -s res://tests/test_decor.gd -- --save-path=user://tes
 # Pruebas del DDoS y del Firewall de la etapa 3 (semilla fija)
 godot --headless --path . -s res://tests/test_ddos.gd -- --save-path=user://test_ddos.cfg
 
+# Pruebas del audio (catálogo, archivos faltantes, cambio de música, DDoS, mascotas, volúmenes)
+godot --headless --path . -s res://tests/test_audio.gd -- --save-path=user://test_audio.cfg
+
 # Regenera resources/customization/customization_catalog.tres después de editar paleta.json
 godot --headless --path . -s res://scripts/tools/build_customization_catalog.gd
 ```
@@ -91,6 +94,8 @@ adb shell "echo user://medicion.cfg | run-as com.nexuscode.serverflow2d sh -c 'c
 
 Al terminar la medición, bórralo: `adb shell run-as com.nexuscode.serverflow2d rm files/save_path_override.txt`. En builds release ese archivo se ignora.
 
+**Audio:** música, ambientes y efectos CC0; fuentes, autores y licencias en [`CREDITOS_AUDIO.md`](CREDITOS_AUDIO.md). Catálogo en `data/audio/sonidos.json`.
+
 > **Al exportar:** `customization.gd` lee `data/customization/paleta.json` y `layer_offsets.json` en tiempo de ejecución. Los presets de `export_presets.cfg` ya incluyen `data/*.json`; si creas uno nuevo, agrégalo en *Recursos → Filtros para exportar archivos que no son recursos*.
 
 ## Exportar (debug)
@@ -102,6 +107,8 @@ Al terminar la medición, bórralo: `adb shell run-as com.nexuscode.serverflow2d
 Los archivos salen en `build/`, que no va al repo.
 
 **Al publicar una versión, subir `version/name` y `version/code` en `export_presets.cfg`.** En Android, `version/code` siempre aumenta. En Windows, `file_version` y `product_version` llevan la misma versión con un `.0` al final (p. ej. `0.3.1.0`).
+
+En el preset de Windows, `application/modify_resources` debe quedar activado (`true`): así el `.exe` muestra la versión, la empresa y el icono del juego en lugar de los de Godot. Se revisa en Propiedades → Detalles del `.exe`.
 
 ```bash
 godot --headless --path . --export-debug "Android" build/android/server-flow-2d-debug.apk
