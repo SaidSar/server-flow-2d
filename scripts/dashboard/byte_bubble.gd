@@ -112,6 +112,7 @@ func _display(text: String, mood: StringName = DEFAULT_MOOD) -> void:
 	_avatar.texture = _get_texture(_mood)
 	_apply_theme()
 	show()
+	AudioManager.play_sfx(&"byte_talk")
 
 
 func _get_texture(mood: StringName) -> Texture2D:

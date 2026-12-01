@@ -83,6 +83,8 @@ func _ready() -> void:
 	_pet_keeper.name = "PetKeeper"
 	add_child(_pet_keeper)
 	_pet_keeper.setup(room_id, room_data, _ysort)
+	_pet_keeper.pet_petted.connect(_on_pet_petted)
+	AudioManager.play_ambient(room_id)
 	_shop_panel.pet_buy_requested.connect(_on_pet_buy_requested)
 	_shop_panel.pet_sell_requested.connect(_on_pet_sell_requested)
 
@@ -201,8 +203,13 @@ func _unhandled_input(event: InputEvent) -> void:
 func _on_pet_buy_requested(pet_id: StringName) -> void:
 	var pet := PetData.find(pet_id)
 	if pet != null and PetShop.buy(pet):
+		AudioManager.play_sfx(&"buy")
 		# Como la decoración: se guarda al comprar, para no perder la compra si la app se cierra a la fuerza.
 		SaveSystem.save_game()
+
+
+func _on_pet_petted(pet_id: StringName) -> void:
+	AudioManager.play_pet(pet_id)
 
 
 func _on_pet_sell_requested(pet_id: StringName) -> void:

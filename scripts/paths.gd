@@ -53,6 +53,10 @@ const TUTORIAL_STEPS_JSON := "res://data/tutorial/tutorial_steps.json"
 ## Catálogo de la tienda de decoración.
 const DECOR_CATALOG_JSON := "res://data/decor/catalogo.json"
 
+## Audio: catálogo de sonidos (ids, archivo, bus, volumen, loop) y carpeta de los .ogg (sfx/ y music/).
+const AUDIO_CATALOG_JSON := "res://data/audio/sonidos.json"
+const AUDIO_DIR := "res://assets/audio/"
+
 ## Textura de una capa personalizable: rooms/<cuarto>/<capa>/<id>.png
 const ROOM_LAYER_TEXTURE := "res://assets/art/rooms/%s/%s/%s.png"
 
