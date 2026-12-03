@@ -1,6 +1,6 @@
 # Server Flow 2D
 
-> **Versión 1.0.0.** Videojuego educativo de infraestructura web — **NEXUS CODE**, UAdeO.
+> **Versión 1.0.1.** Videojuego educativo de infraestructura web — **NEXUS CODE**, UAdeO.
 
 Contexto y decisiones del proyecto: [docs/CONTEXTO.md](docs/CONTEXTO.md) · Reglas para Claude Code: [CLAUDE.md](CLAUDE.md)
 
@@ -114,6 +114,14 @@ En el preset de Windows, `application/modify_resources` debe quedar activado (`t
 godot --headless --path . --export-debug "Android" build/android/server-flow-2d-debug.apk
 godot --headless --path . --export-debug "Windows Desktop" build/windows/ServerFlow2D.exe
 adb install -r build/android/server-flow-2d-debug.apk
+```
+
+**Instalador de Windows** (`installer/server_flow_2d.iss`, [Inno Setup 6](https://jrsoftware.org/isinfo.php); se instala con `winget install JRSoftware.InnoSetup`): empaqueta el export de Windows en `ServerFlow2D-v<versión>-setup.exe`. Instala por usuario (sin administrador) en `%LOCALAPPDATA%\Programs\Server Flow 2D`, crea el acceso directo del menú Inicio (y del escritorio si se elige) y el desinstalador en "Aplicaciones instaladas". Las partidas no se borran al desinstalar. `AppVersion` debe ser el mismo `version/name` de `export_presets.cfg`; no cambies el `AppId` del script (con él una versión nueva actualiza la instalada).
+
+```bash
+godot --headless --path . --export-release "Windows Desktop" build/windows/ServerFlow2D.exe
+"%LOCALAPPDATA%\Programs\Inno Setup 6\ISCC.exe" /DAppVersion=1.0.1 installer/server_flow_2d.iss
+# sale en build/installer/ServerFlow2D-v1.0.1-setup.exe
 ```
 
 **Requisitos:**
