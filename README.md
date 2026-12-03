@@ -1,6 +1,6 @@
 # Server Flow 2D
 
-> **Versión 1.0.0.** Videojuego educativo de infraestructura web — **NEXUS CODE**, UAdeO.
+> **Versión 1.0.1.** Videojuego educativo de infraestructura web — **NEXUS CODE**, UAdeO.
 
 Contexto y decisiones del proyecto: [docs/CONTEXTO.md](docs/CONTEXTO.md) · Reglas para Claude Code: [CLAUDE.md](CLAUDE.md)
 
